@@ -264,7 +264,7 @@ class OrderController {
 
         const tickSize =  Number(find.tickSize) * tickSizeMultiply
         const isLong = side === "Ask"
-        const triggerPrice = isLong ? price + tickSize : price - tickSize  
+        const triggerPrice = isLong ? price - tickSize : price + tickSize  
 
          const body = {
           symbol,

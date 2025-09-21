@@ -174,7 +174,13 @@ export default class StopEvaluator {
             } else if(orders.length === 2) {
                 const current_price = formatPrice(current_stop.price)
                 const token_gap = this.TRAILING_STOP_GAP / quantity
-                const suggestion_stop = formatPrice(isLong ? markPrice - token_gap : current_price + token_gap)
+                const suggestion_stop = formatPrice(this.getMarkPriceFromPnl({
+                    entryPrice,
+                    qty,
+                    totalFee,
+                    isLong,
+                    targetPnl: pnl - this.TRAILING_STOP_GAP
+                }))
 
                 const pnlGap = pnl - this.TRAILING_STOP_GAP
                 const updateIsValid = isLong ? 

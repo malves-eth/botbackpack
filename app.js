@@ -6,10 +6,27 @@ import CacheController from './src/Controllers/CacheController.js';
 import Grid from './src/Grid/Grid.js';
 import Achievements from './src/Achievements/Achievements.js';
 import Futures from './src/Backpack/Authenticated/Futures.js';
+import express from 'express';
 
 const Cache = new CacheController();
 
 dotenv.config();
+
+// Health check para Railway
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get('/health', (req, res) => {
+  res.status(200).json({ 
+    status: 'OK', 
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime()
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`🚀 Bot rodando na porta ${PORT}`);
+});
 
 const TRADING_STRATEGY = process.env.TRADING_STRATEGY
 const PREVIEW_FARM_LAST_HOURS = process.env.PREVIEW_FARM_LAST_HOURS
